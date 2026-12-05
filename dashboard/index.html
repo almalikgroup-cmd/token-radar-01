@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — the pre-token launch board</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="mark">◉</div>
+    <div>
+      <h1>Token Radar</h1>
+      <p class="sub">Every protocol with no token yet, ranked by what its launch could be worth.</p>
+    </div>
+  </div>
+  <div class="meta" id="meta">Loading the snapshot…</div>
+</header>
+
+<section class="stats" id="stats" aria-label="Board statistics"></section>
+
+<section class="panel model" id="model-panel">
+  <h2>How a rank is earned</h2>
+  <p class="formula">implied value = TVL × 0.25 × growth × maturity × breadth</p>
+  <p class="explain">Growth is the 7-day TVL change, clamped to −80…+200%, weighted 0.6. Maturity rewards
+  running longer with no token: 0.55 at launch, 1.10 after four years. Breadth adds 3% per extra
+  chain, at most five. Nothing is ranked by name — the same figures on a fresh snapshot re-rank
+  the board by themselves. Move the sliders to test the model; the board re-ranks live.</p>
+  <div class="sliders">
+    <label>Base multiple <span id="base-val">0.25</span>
+      <input type="range" id="base" min="0.10" max="0.50" step="0.05" value="0.25"></label>
+    <label>Growth weight <span id="growth-val">0.6</span>
+      <input type="range" id="growth" min="0" max="1" step="0.1" value="0.6"></label>
+    <label>Maturity cap <span id="cap-val">4 years</span>
+      <input type="range" id="cap" min="730" max="2190" step="365" value="1460"></label>
+    <button id="reset" type="button">Reset to radar-2</button>
+  </div>
+  <p class="sandbox-note" id="sandbox-note">Showing the published radar-2 ranking.</p>
+</section>
+
+<nav class="controls" aria-label="Board controls">
+  <input type="search" id="q" placeholder="Search a protocol…" aria-label="Search protocols">
+  <select id="cat" aria-label="Filter by category"><option value="">All categories</option></select>
+  <select id="chain" aria-label="Filter by chain"><option value="">All chains</option></select>
+  <label class="check"><input type="checkbox" id="watch"> Watchlist only</label>
+  <select id="sort" aria-label="Sort the board">
+    <option value="value">Sort: implied value</option>
+    <option value="tvl">Sort: TVL</option>
+    <option value="growth">Sort: 7-day growth</option>
+    <option value="age">Sort: age</option>
+  </select>
+  <div class="tabs" role="tablist" aria-label="Board views">
+    <button type="button" id="tab-pre" role="tab" aria-selected="true">Pre-token radar</button>
+    <button type="button" id="tab-live" role="tab" aria-selected="false">Already trading</button>
+    <button type="button" id="tab-set" role="tab" aria-selected="false">Set aside</button>
+  </div>
+</nav>
+
+<main>
+  <table id="board" aria-label="Token launch radar">
+    <thead><tr>
+      <th data-k="rank">#</th><th data-k="name">Protocol</th><th data-k="category">Category</th>
+      <th data-k="chains">Chains</th><th data-k="tvl">TVL</th><th data-k="g7">7d</th>
+      <th data-k="age">Age</th><th data-k="value">Implied value</th><th class="bar-h">Share</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="count" id="count"></p>
+  <section id="altview" hidden></section>
+</main>
+
+<dialog id="detail" aria-label="Protocol detail">
+  <form method="dialog"><button class="close" aria-label="Close">✕</button></form>
+  <div id="detail-body"></div>
+</dialog>
+
+<footer>
+  <p>Snapshot: DefiLlama protocols, fetched 14 Nov 2026 — api.llama.fi/protocols — 758 protocols,
+  floor $50,000,000. A protocol "records no token" when the snapshot lists no market cap, no
+  Gecko id and no symbol for it. Built by an AI agent for make.fun's token launch radar bounty.</p>
+</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
